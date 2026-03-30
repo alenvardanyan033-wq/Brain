@@ -1,164 +1,141 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import OpportunityCard from '@/components/OpportunityCard';
 
-export default function ApplicantDashboard() {
-  const [activeTab, setActiveTab] = useState('resume');
-  const [privacy, setPrivacy] = useState('OPEN');
+export default function CuratorDashboard() {
+  const [activeTab, setActiveTab] = useState('verification');
+  
+  // Заглушки для верификации компаний
+  const [companies, setCompanies] = useState([
+    { id: 1, name: 'Студия дизайна "Creative+"', inn: '7723123456', email: 'hr@creativeplus.ru', status: 'PENDING' },
+    { id: 2, name: 'ИП Смирнов А.А.', inn: '5032123984', email: 'alex@smirnov.dev', status: 'PENDING' },
+  ]);
+
+  // Заглушки для жалоб пользователей
+  const [reports, setReports] = useState([
+    { id: 1, vacancy: 'Менеджер по продажам (IT)', company: 'Рога и Копыта', reason: 'Указана стажировка, но требуют 5 лет опыта', status: 'OPEN' },
+    { id: 2, vacancy: 'Junior React Dev', company: 'ScamTech', reason: 'Платное обучение перед трудоустройством', status: 'OPEN' },
+  ]);
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 font-[var(--font-geist-sans)]">
-      {/* Навигация дашборда */}
-      <header className="bg-white border-b sticky top-0 z-10 shadow-sm">
+      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-10 shadow-sm">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <Link href="/" className="text-xl font-bold italic text-blue-600">Трамплин</Link>
-            <span className="text-sm font-medium bg-slate-100 px-3 py-1 rounded-full text-slate-600">🎓 Кабинет соискателя</span>
+            <Link href="/" className="text-xl font-bold italic text-blue-400">Трамплин</Link>
+            <span className="text-sm font-medium bg-red-500/20 text-red-200 border border-red-500/30 px-3 py-1 rounded-full uppercase tracking-widest text-[10px]">🛡 Панель Куратора</span>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-               <p className="text-sm font-bold text-slate-800">Иван Иванов</p>
-               <p className="text-xs text-slate-500">МГТУ им. Баумана (IV курс)</p>
+               <p className="text-sm font-bold">Администратор</p>
+               <p className="text-xs text-slate-400">Модератор МГТУ</p>
             </div>
-            <div className="h-10 w-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg border-2 border-blue-200">
-              ИИ
+            <div className="h-10 w-10 bg-slate-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-slate-700">
+              🛡
             </div>
           </div>
         </div>
       </header>
 
       <div className="container mx-auto px-4 py-8 flex flex-col md:flex-row gap-8 items-start">
-        {/* Боковое меню */}
         <aside className="w-full md:w-64 flex flex-col gap-2 shrink-0">
-          <button onClick={() => setActiveTab('resume')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'resume' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
-            📄 Моё резюме
+          <button onClick={() => setActiveTab('verification')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'verification' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
+            🏢 Верификация <span className="float-right bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full font-bold">{companies.filter(c => c.status === 'PENDING').length}</span>
           </button>
-          <button onClick={() => setActiveTab('applications')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'applications' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
-            📨 Отклики <span className="float-right bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full">2</span>
+          <button onClick={() => setActiveTab('reports')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'reports' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
+            🚩 Жалобы на контент <span className="float-right bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full font-bold">{reports.filter(r => r.status === 'OPEN').length}</span>
           </button>
-          <button onClick={() => setActiveTab('favorites')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'favorites' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
-            ⭐ Избранное
+          <button onClick={() => setActiveTab('users')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'users' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
+            👥 Управление аккаунтами
           </button>
-          <button onClick={() => setActiveTab('network')} className={`text-left px-4 py-3 rounded-xl font-medium transition ${activeTab === 'network' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-200'}`}>
-            🤝 Нетворкинг (Коллеги)
-          </button>
-          
-          <div className="mt-8 pt-6 border-t">
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-4">Настройки приватности</h4>
-            <select 
-               value={privacy}
-               onChange={(e) => setPrivacy(e.target.value)}
-               className="w-full text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 ring-blue-500"
-            >
-              <option value="OPEN">👁 Открыт всем (Нетворкинг)</option>
-              <option value="EMPLOYERS">🏢 Только работодателям</option>
-              <option value="CLOSED">🔒 Скрыт</option>
-            </select>
-            <p className="text-[10px] text-slate-500 mt-2 px-1">
-              {privacy === 'OPEN' && 'Ваш профиль увидят другие студенты. Вы можете приглашать друг друга в стартапы и рекомендовать на вакансии.'}
-              {privacy === 'EMPLOYERS' && 'Ваше резюме могут найти только верифицированные HR.'}
-              {privacy === 'CLOSED' && 'Вас не видно в поиске. Вы откликаетесь сами.'}
-            </p>
-          </div>
         </aside>
 
-        {/* Основной контент */}
         <main className="flex-1 w-full space-y-6">
           
-          {activeTab === 'resume' && (
-             <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
-               <div className="flex justify-between items-start">
-                 <h2 className="text-2xl font-bold">Профиль Соискателя</h2>
-                 <button className="text-blue-600 text-sm font-semibold hover:underline">Редактировать</button>
+          {activeTab === 'verification' && (
+             <section className="bg-white rounded-2xl shadow-sm border p-6 space-y-6">
+               <div>
+                  <h2 className="text-2xl font-bold">Верификация Работодателей</h2>
+                  <p className="text-sm text-slate-500 mt-1">Здесь отображаются новые компании. Вы должны проверить их ИНН и совпадение домена почты с официальным сайтом.</p>
                </div>
-               
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                 <div>
-                   <span className="block text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">ФИО</span>
-                   <p className="font-medium text-slate-800">Иван Иванов</p>
-                 </div>
-                 <div>
-                   <span className="block text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">ВУЗ / Курс</span>
-                   <p className="font-medium text-slate-800">МГТУ им. Баумана, IV курс</p>
-                 </div>
-                 <div className="sm:col-span-2">
-                   <span className="block text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Ключевые навыки (теги)</span>
-                   <div className="flex gap-2 flex-wrap mt-1">
-                     <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">JavaScript</span>
-                     <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">React.js</span>
-                     <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">Node.js</span>
-                     <button className="border border-dashed border-slate-400 text-slate-500 px-3 py-1 rounded-full text-sm hover:bg-slate-50">+ Добавить</button>
+
+               <div className="space-y-4">
+                 {companies.map(c => (
+                   <div key={c.id} className="border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row justify-between md:items-center gap-4 bg-slate-50">
+                     <div className="space-y-1">
+                       <h3 className="font-bold text-lg">{c.name}</h3>
+                       <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-sm text-slate-600 mt-2">
+                         <span className="flex items-center gap-2">📄 ИНН: <strong className="font-mono">{c.inn}</strong></span>
+                         <span className="flex items-center gap-2">📧 Почта: <strong>{c.email}</strong></span>
+                       </div>
+                     </div>
+                     <div className="flex gap-2">
+                       <button onClick={() => setCompanies(prev => prev.filter(item => item.id !== c.id))} className="px-5 py-2.5 bg-emerald-100 text-emerald-800 font-bold rounded-lg hover:bg-emerald-200 transition shadow-sm border border-emerald-200">
+                         ✔ Одобрить
+                       </button>
+                       <button onClick={() => setCompanies(prev => prev.filter(item => item.id !== c.id))} className="px-5 py-2.5 bg-white border border-red-200 text-red-600 font-bold rounded-lg hover:bg-red-50 transition shadow-sm">
+                         ✖ Отклонить
+                       </button>
+                     </div>
                    </div>
-                 </div>
-                 <div className="sm:col-span-2">
-                   <span className="block text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Опыт проектов / Портфолио</span>
-                   <p className="text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border">
-                     Разрабатывал Telegram-бота для заказа пиццы (Node.js + Telegraf). <br/>
-                     Участвовал в хакатоне "Цифровой прорыв 2025" (2 место).<br/>
-                     <a href="#" className="text-blue-500 hover:underline">github.com/ivan-dev</a>
-                   </p>
-                 </div>
+                 ))}
+                 {companies.length === 0 && (
+                   <div className="text-center py-12 text-slate-500 bg-slate-50 rounded-xl border border-dashed">
+                     Новых заявок на верификацию нет.
+                   </div>
+                 )}
                </div>
              </section>
           )}
 
-          {activeTab === 'applications' && (
-             <section className="space-y-4">
-               <h2 className="text-2xl font-bold mb-6">История откликов</h2>
-               
-               <div className="bg-white rounded-xl p-5 border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                 <div>
-                   <h3 className="font-bold text-lg">Frontend Developer (Intern)</h3>
-                   <p className="text-sm text-slate-500">VK • Москва</p>
-                 </div>
-                 <span className="bg-yellow-100 text-yellow-800 border border-yellow-200 px-4 py-1.5 rounded-full text-sm font-bold">
-                   ⌛ На рассмотрении
-                 </span>
-               </div>
-
-               <div className="bg-white rounded-xl p-5 border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                 <div>
-                   <h3 className="font-bold text-lg">React Стажировка</h3>
-                   <p className="text-sm text-slate-500">Альфа-Банк • Гибрид</p>
-                 </div>
-                 <span className="bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-sm font-bold">
-                   🎉 Принят
-                 </span>
-               </div>
-             </section>
-          )}
-
-          {activeTab === 'favorites' && (
-             <section>
-               <h2 className="text-2xl font-bold mb-6">Сохраненное (Избранное)</h2>
-               <div className="bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-12 text-center">
-                 <p className="text-slate-500">Вы пока не добавили вакансии в избранное.</p>
-                 <Link href="/" className="inline-block mt-4 text-blue-600 font-semibold hover:underline">Перейти к поиску</Link>
-               </div>
-             </section>
-          )}
-
-          {activeTab === 'network' && (
-             <section>
-               <div className="flex justify-between items-center mb-6">
-                 <h2 className="text-2xl font-bold">Профессиональные контакты</h2>
-                 <button className="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-200">🔍 Найти коллег</button>
+          {activeTab === 'reports' && (
+             <section className="bg-white rounded-2xl shadow-sm border p-6 space-y-6">
+               <div className="flex justify-between items-center border-b pb-4">
+                  <h2 className="text-2xl font-bold text-red-600">Система жалоб</h2>
+                  <span className="text-xs font-bold text-slate-500 border rounded py-1 px-2 uppercase bg-slate-50">Пост-модерация</span>
                </div>
                
-               <div className="bg-white rounded-xl p-6 border shadow-sm space-y-4">
-                 <div className="flex items-center justify-between border-b pb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold text-lg">АС</div>
-                      <div>
-                        <h4 className="font-bold">Анна Смирнова</h4>
-                        <p className="text-xs text-slate-500">Интересы: UI/UX, Frontend</p>
-                      </div>
-                    </div>
-                    <button className="text-sm text-blue-600 bg-blue-50 px-3 py-1.5 rounded hover:bg-blue-100 transition">Порекомендовать вакансию</button>
-                 </div>
-                 <p className="text-sm text-slate-500 text-center pt-2">Ваша сеть контактов позволяет вам обсуждать карьерные шаги и обмениваться 'горящими' стажировками.</p>
+               <div className="space-y-4">
+                 {reports.map(r => (
+                   <div key={r.id} className="border border-red-100 bg-red-50/30 rounded-xl p-5 shadow-sm relative">
+                     <div className="absolute top-4 right-4 bg-red-100 text-red-800 text-[10px] font-black uppercase px-2 py-0.5 rounded">NEW</div>
+                     
+                     <h3 className="font-bold text-lg text-slate-800">{r.vacancy}</h3>
+                     <p className="text-sm text-slate-500 mb-3">Компания: <b>{r.company}</b></p>
+                     
+                     <div className="bg-white border rounded-lg p-3 text-sm text-slate-700 italic border-slate-200 shadow-sm mb-4">
+                       " {r.reason} "
+                     </div>
+                     
+                     <div className="flex gap-2">
+                       <button className="px-4 py-2 bg-slate-800 text-white font-semibold text-sm rounded-lg hover:bg-slate-700 transition">
+                         Скрыть карточку
+                       </button>
+                       <button className="px-4 py-2 bg-red-100 text-red-800 font-semibold text-sm rounded-lg hover:bg-red-200 transition border border-red-200">
+                         Заблокировать компанию
+                       </button>
+                       <button onClick={() => setReports(prev => prev.filter(item => item.id !== r.id))} className="px-4 py-2 bg-white border font-semibold text-sm text-slate-600 rounded-lg hover:bg-slate-50 transition ml-auto">
+                         Жалоба ложная
+                       </button>
+                     </div>
+                   </div>
+                 ))}
+                 {reports.length === 0 && (
+                   <div className="text-center py-12 text-emerald-600 font-medium bg-emerald-50 rounded-xl border border-dashed border-emerald-200">
+                     ✨ На платформе нет активных жалоб.
+                   </div>
+                 )}
                </div>
+             </section>
+          )}
+
+           {activeTab === 'users' && (
+             <section className="bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-12 text-center">
+                 <p className="text-slate-500 font-medium mb-4">Система блокировки и изменения логинов пользователей.</p>
+                 <div className="flex max-w-md mx-auto relative shadow-sm">
+                   <input type="text" placeholder="Поиск по Email или ID..." className="w-full px-4 py-3 rounded-lg border outline-none pr-24" />
+                   <button className="absolute right-1 top-1 bottom-1 bg-slate-800 text-white px-4 rounded-md text-sm font-semibold hover:bg-slate-700 transition">Найти</button>
+                 </div>
              </section>
           )}
 
